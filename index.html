@@ -1,0 +1,259 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+.terminal {
+  background: #0b0e16;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  padding: 0;
+  min-height: 100vh;
+  color: #c9d1d9;
+}
+
+.term-bar {
+  background: #161b22;
+  border-bottom: 1px solid #21262d;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.term-dots { display: flex; gap: 6px; }
+.dot { width: 11px; height: 11px; border-radius: 50%; }
+.dot-r { background: #ff5f56; }
+.dot-y { background: #ffbd2e; }
+.dot-g { background: #27c93f; }
+
+.term-title {
+  font-size: 11px;
+  color: #6e7681;
+  letter-spacing: 0.05em;
+  flex: 1;
+  text-align: center;
+}
+
+.term-badge {
+  font-size: 9px;
+  color: #00ff64;
+  background: rgba(0,255,100,0.08);
+  border: 1px solid rgba(0,255,100,0.2);
+  padding: 2px 8px;
+  letter-spacing: 0.08em;
+}
+
+.term-body {
+  padding: 28px 32px 40px;
+  max-width: 780px;
+}
+
+.line {
+  font-size: 13px;
+  line-height: 1.75;
+  margin-bottom: 2px;
+  opacity: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.line.show { opacity: 1; }
+
+.prompt { color: #00ff64; }
+.cmd { color: #79c0ff; }
+.fn { color: #d2a8ff; }
+.arg { color: #ffa657; }
+.str { color: #a5d6ff; }
+.comment { color: #484f58; font-style: italic; }
+.result { color: #c9d1d9; }
+.success { color: #3fb950; }
+.error-c { color: #f85149; }
+.verse-line { color: #e6edf3; padding-left: 20px; }
+.verse-em { color: #00ff64; }
+.tool-call { color: #d2a8ff; }
+.key { color: #79c0ff; }
+.val { color: #a5d6ff; }
+.dim { color: #484f58; }
+.section {
+  border-left: 2px solid #21262d;
+  padding-left: 16px;
+  margin: 6px 0 6px 0;
+}
+.gap { height: 14px; }
+.gap-sm { height: 6px; }
+
+.cta-block {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid #21262d;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.cta-block.show { opacity: 1; }
+
+.cta-label {
+  font-size: 10px;
+  color: #484f58;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #00ff64;
+  color: #0b0e16;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 12px 24px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  text-transform: uppercase;
+}
+.cta-btn:hover { background: #00e55a; }
+.cta-btn:active { transform: scale(0.98); }
+
+.cursor {
+  display: inline-block;
+  width: 8px;
+  height: 13px;
+  background: #00ff64;
+  animation: blink 1s step-end infinite;
+  vertical-align: text-bottom;
+  margin-left: 2px;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+</style>
+
+<div class="terminal">
+  <div class="term-bar">
+    <div class="term-dots">
+      <div class="dot dot-r"></div>
+      <div class="dot dot-y"></div>
+      <div class="dot dot-g"></div>
+    </div>
+    <div class="term-title">claude — airops-mcp — brand-kit</div>
+    <div class="term-badge">MCP CONNECTED</div>
+  </div>
+
+  <div class="term-body" id="termBody">
+
+    <div class="line comment" data-d="0"># airops brand kit mcp · march 24 2026</div>
+    <div class="line comment" data-d="60"># 'twas the night before brand kit</div>
+    <div class="gap"></div>
+
+    <div class="line" data-d="180"><span class="prompt">❯ </span><span class="cmd">airops_mcp</span><span class="dim">.</span><span class="fn">get_brand_kit</span><span class="dim">(</span><span class="key">id</span><span class="dim">=</span><span class="arg">26564</span><span class="dim">)</span></div>
+    <div class="line dim" data-d="300">  → fetching brand kit...</div>
+    <div class="line" data-d="600"><span class="dim">{</span></div>
+    <div class="line" data-d="660"><span class="section"><span class="key">  "brand_name"</span><span class="dim">:</span> <span class="val">"AirOps 2026"</span><span class="dim">,</span></span></div>
+    <div class="line" data-d="680"><span class="section"><span class="key">  "status"</span><span class="dim">:</span> <span class="val">"user_edited"</span><span class="dim">,</span></span></div>
+    <div class="line" data-d="700"><span class="section"><span class="key">  "writing_rules"</span><span class="dim">:</span> <span class="val">42 rules loaded</span><span class="dim">,</span></span></div>
+    <div class="line" data-d="720"><span class="section"><span class="key">  "visual_foundations"</span><span class="dim">:</span> <span class="val">pending</span></span></div>
+    <div class="line" data-d="740"><span class="dim">}</span></div>
+    <div class="gap"></div>
+
+    <div class="line comment" data-d="900"># diagnosis: visual_foundations not yet configured.</div>
+    <div class="line comment" data-d="960"># running pre-launch story protocol...</div>
+    <div class="gap"></div>
+
+    <div class="line" data-d="1100"><span class="prompt">❯ </span><span class="fn">read_brand_story</span><span class="dim">(</span><span class="key">title</span><span class="dim">=</span><span class="str">"'twas the night before brand kit"</span><span class="dim">)</span></div>
+    <div class="gap-sm"></div>
+
+    <div class="line verse-line" data-d="1350">'Twas the night before Brand Kit, and all through the stack,</div>
+    <div class="line verse-line" data-d="1550">not a tool had brand context — the guidelines were slack.</div>
+    <div class="line verse-line" data-d="1750">The style docs were pasted in prompts here and there,</div>
+    <div class="line verse-line" data-d="1950">in hopes that the AI would know what to declare.</div>
+    <div class="gap-sm"></div>
+    <div class="line dim" data-d="2100">  ···</div>
+    <div class="gap-sm"></div>
+    <div class="line verse-line" data-d="2200">The marketers were anxious, all staring at screens,</div>
+    <div class="line verse-line" data-d="2380">while visions of off-brand campaigns haunted their dreams.</div>
+    <div class="line verse-line" data-d="2560">The CMO restless, the brand lead in despair,</div>
+    <div class="line verse-line" data-d="2740">"The AI just shipped something — but is it <span class="verse-em">us</span>? I don't care."</div>
+    <div class="gap-sm"></div>
+    <div class="line dim" data-d="2900">  ···</div>
+    <div class="gap-sm"></div>
+    <div class="line verse-line" data-d="3000">When out on the dashboard there arose such a sight,</div>
+    <div class="line verse-line" data-d="3180">a rebuilt Brand Kit, versioned and tight.</div>
+    <div class="line verse-line" data-d="3360">Modular structure! MCP Read and Write!</div>
+    <div class="line verse-line" data-d="3540">Visual Foundations — logos and palettes, all right.</div>
+    <div class="gap-sm"></div>
+    <div class="line dim" data-d="3700">  ···</div>
+    <div class="gap-sm"></div>
+    <div class="line verse-line" data-d="3800">The content flew out, and it actually sounded on brand.</div>
+    <div class="line verse-line" data-d="3980">The audit trail clean, every edit close at hand.</div>
+    <div class="line verse-line" data-d="4160">And the CMO said, with a satisfied grin,</div>
+    <div class="line verse-line" data-d="4340">"Now <span class="verse-em">that</span> is the vibe. Let the shipping begin."</div>
+    <div class="gap"></div>
+
+    <div class="line dim" data-d="4600">  → story complete. 4 stanzas processed.</div>
+    <div class="gap"></div>
+
+    <div class="line" data-d="4750"><span class="prompt">❯ </span><span class="fn">check_brand_kit_readiness</span><span class="dim">()</span></div>
+    <div class="gap-sm"></div>
+    <div class="line" data-d="4950"><span class="success">  ✓</span> <span class="result">modular structure</span><span class="dim"> ............. </span><span class="success">ready</span></div>
+    <div class="line" data-d="5050"><span class="success">  ✓</span> <span class="result">mcp read & write</span><span class="dim"> .............. </span><span class="success">ready</span></div>
+    <div class="line" data-d="5150"><span class="success">  ✓</span> <span class="result">versioning & history</span><span class="dim"> .......... </span><span class="success">ready</span></div>
+    <div class="line" data-d="5250"><span class="success">  ✓</span> <span class="result">content quality suggestions</span><span class="dim"> ...... </span><span class="success">ready</span></div>
+    <div class="line" data-d="5350"><span class="error-c">  ✗</span> <span class="result">visual foundations</span><span class="dim"> ........... </span><span class="error-c">not configured</span></div>
+    <div class="gap"></div>
+
+    <div class="line" data-d="5600"><span class="prompt">❯ </span><span class="cmd">_</span><span class="cursor" id="cur"></span></div>
+    <div class="gap"></div>
+
+    <div class="cta-block" id="ctaBlock">
+      <div class="cta-label"># suggested next action</div>
+      <button class="cta-btn" id="ctaBtn">
+        <span>▶</span>
+        <span>Update Brand Kit</span>
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const lines = document.querySelectorAll('.line[data-d]');
+lines.forEach(l => {
+  const d = parseInt(l.dataset.d);
+  setTimeout(() => l.classList.add('show'), d);
+});
+
+const maxD = Math.max(...[...lines].map(l => parseInt(l.dataset.d)));
+setTimeout(() => {
+  document.getElementById('ctaBlock').classList.add('show');
+}, maxD + 400);
+
+document.getElementById('ctaBtn').addEventListener('click', () => {
+  const btn = document.getElementById('ctaBtn');
+  btn.innerHTML = '<span>⟳</span><span>Connecting to MCP...</span>';
+  btn.style.background = '#ffa657';
+  setTimeout(() => {
+    btn.innerHTML = '<span>✓</span><span>Brand Kit Updated</span>';
+    btn.style.background = '#3fb950';
+    btn.style.color = '#0b0e16';
+
+    const body = document.getElementById('termBody');
+    const newLines = [
+      { cls: 'dim', text: '  → airops_mcp.publish_brand_kit(id=26564)' },
+      { cls: 'success', text: '  ✓ draft promoted to active' },
+      { cls: 'success', text: '  ✓ brand kit published · version 56140' },
+      { cls: 'comment', text: '# happy launch tuesday. the brand doesn\'t move sideways.' },
+    ];
+    newLines.forEach((nl, i) => {
+      setTimeout(() => {
+        const el = document.createElement('div');
+        el.className = 'line ' + nl.cls;
+        el.textContent = nl.text;
+        el.style.opacity = '1';
+        body.insertBefore(el, document.getElementById('ctaBlock'));
+      }, i * 200);
+    });
+  }, 1400);
+});
+</script>
